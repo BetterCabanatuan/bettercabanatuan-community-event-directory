@@ -1,0 +1,24 @@
+{
+  "name": "bettercabanatuan-events",
+  "private": true,
+  "packageManager": "npm@11.20.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "turbo run dev",
+    "dev:api": "turbo run dev --filter=@bettercabanatuan/api",
+    "dev:web": "turbo run dev --filter=@bettercabanatuan/web",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "db:generate": "turbo run db:generate --filter=@bettercabanatuan/api",
+    "db:push": "turbo run db:push --filter=@bettercabanatuan/api",
+    "db:seed": "turbo run db:seed --filter=@bettercabanatuan/api",
+    "db:setup": "npm run db:generate && npm run db:push && npm run db:seed",
+    "fetch:barangay-images": "node scripts/fetch-barangay-images.mjs"
+  },
+  "devDependencies": {
+    "turbo": "^2.11.13"
+  }
+}
