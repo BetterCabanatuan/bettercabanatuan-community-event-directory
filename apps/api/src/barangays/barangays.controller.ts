@@ -8,9 +8,19 @@ export class BarangaysController {
   @Get()
   findAll(
     @Query("search") search?: string,
+    @Query("urban") urban?: string,
     @Query("poblacion") poblacion?: string
   ) {
-    return this.barangaysService.findAll({ search, poblacion });
+    return this.barangaysService.findAll({
+      search,
+      urban:
+        urban ??
+        (poblacion === "true"
+          ? "true"
+          : poblacion === "false"
+            ? "false"
+            : undefined),
+    });
   }
 
   @Get(":slug")

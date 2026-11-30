@@ -187,7 +187,7 @@ async function main() {
       category: "FIESTA_CULTURE",
       organizerName: "Cabanatuan City Cooperative & MSME Council",
       organizerType: "CITY_LGU",
-      venue: "Old Public Market Plaza, City Supermarket (Poblacion)",
+      venue: "Old Public Market Plaza, City Supermarket (Urban)",
       startAt: daysFromNow(4, 7, 0),
       endAt: daysFromNow(4, 18, 0),
       isFree: true,

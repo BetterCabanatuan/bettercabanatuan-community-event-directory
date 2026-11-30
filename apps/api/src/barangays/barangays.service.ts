@@ -8,16 +8,16 @@ export class BarangaysService {
 
   async findAll(params?: BarangayQueryParams) {
     const search = params?.search?.trim();
-    const poblacionFilter =
-      params?.poblacion === "true"
+    const urbanFilter =
+      params?.urban === "true"
         ? true
-        : params?.poblacion === "false"
+        : params?.urban === "false"
           ? false
           : undefined;
 
     const barangays = await this.prisma.barangay.findMany({
       where: {
-        ...(poblacionFilter !== undefined ? { isPoblacion: poblacionFilter } : {}),
+        ...(urbanFilter !== undefined ? { isPoblacion: urbanFilter } : {}),
       },
       include: {
         _count: {

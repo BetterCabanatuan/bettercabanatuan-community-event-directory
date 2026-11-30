@@ -58,6 +58,11 @@ export default function BarangayHubPage() {
               src={barangay.imageUrl}
               alt={`Barangay ${barangay.name}, Cabanatuan City`}
               className="size-full object-cover"
+              onError={(event) => {
+                if (barangay.remoteImageUrl && event.currentTarget.src !== barangay.remoteImageUrl) {
+                  event.currentTarget.src = barangay.remoteImageUrl;
+                }
+              }}
             />
           )}
           <div aria-hidden="true" className="hero-frost-mask absolute inset-0" />
@@ -75,7 +80,7 @@ export default function BarangayHubPage() {
                 </span>
                 {barangay.isPoblacion && (
                   <Badge className="border border-white/25 bg-white/15 text-white backdrop-blur-sm">
-                    Poblacion district
+                    Urban barangay
                   </Badge>
                 )}
               </div>

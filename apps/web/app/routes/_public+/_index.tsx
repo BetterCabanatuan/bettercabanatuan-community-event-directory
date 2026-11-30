@@ -61,7 +61,7 @@ export interface DayGroup {
 }
 
 export interface BarangayTabOption {
-  key: "featured" | "poblacion" | "non-poblacion";
+  key: "featured" | "urban" | "rural";
   label: string;
 }
 
@@ -104,8 +104,8 @@ const WHEN_OPTIONS: WhenOption[] = [
 
 const BARANGAY_TABS: BarangayTabOption[] = [
   { key: "featured", label: "Featured" },
-  { key: "poblacion", label: "Poblacion" },
-  { key: "non-poblacion", label: "Non-Poblacion" },
+  { key: "urban", label: "Urban" },
+  { key: "rural", label: "Rural" },
 ];
 
 function formatManilaClock(): string {
@@ -142,7 +142,7 @@ export default function HomeLandingPage() {
     Boolean(initial.filters.search)
   );
   const [barangayTab, setBarangayTab] = useState<
-    "featured" | "poblacion" | "non-poblacion"
+    "featured" | "urban" | "rural"
   >("featured");
 
   useEffect(() => {
@@ -213,10 +213,10 @@ export default function HomeLandingPage() {
   }, [allEvents]);
 
   const exploredBarangays = useMemo(() => {
-    if (barangayTab === "poblacion") {
+    if (barangayTab === "urban") {
       return barangays.filter((b) => b.isPoblacion).slice(0, 16);
     }
-    if (barangayTab === "non-poblacion") {
+    if (barangayTab === "rural") {
       return barangays.filter((b) => !b.isPoblacion).slice(0, 16);
     }
     return [...barangays]
@@ -245,6 +245,14 @@ export default function HomeLandingPage() {
               : "Plaza Lucero and Cabanatuan Cathedral in Cabanatuan City"
           }
           className="absolute inset-0 size-full object-cover object-center opacity-45"
+          onError={(event) => {
+            if (
+              activeBarangayObj?.remoteImageUrl &&
+              event.currentTarget.src !== activeBarangayObj.remoteImageUrl
+            ) {
+              event.currentTarget.src = activeBarangayObj.remoteImageUrl;
+            }
+          }}
         />
 
         <div aria-hidden="true" className="hero-frost-mask absolute inset-0" />
@@ -662,8 +670,8 @@ export default function HomeLandingPage() {
             onValueChange={(value) => {
               if (
                 value === "featured" ||
-                value === "poblacion" ||
-                value === "non-poblacion"
+                value === "urban" ||
+                value === "rural"
               ) {
                 setBarangayTab(value);
               }
@@ -688,6 +696,14 @@ export default function HomeLandingPage() {
                     src={b.imageUrl || undefined}
                     alt={`Barangay ${b.name}`}
                     className="object-cover"
+                    onError={(event) => {
+                      if (
+                        b.remoteImageUrl &&
+                        event.currentTarget.src !== b.remoteImageUrl
+                      ) {
+                        event.currentTarget.src = b.remoteImageUrl;
+                      }
+                    }}
                   />
                   <AvatarFallback className="bg-secondary text-xs font-semibold text-brand-hero">
                     {getInitials(b.name)}

@@ -104,7 +104,7 @@ async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
 export function getBarangays(params?: BarangayQueryParams): Promise<Barangay[]> {
   const qs = new URLSearchParams();
   if (params?.search) qs.set("search", params.search);
-  if (params?.poblacion) qs.set("poblacion", params.poblacion);
+  if (params?.urban) qs.set("urban", params.urban);
   const suffix = qs.toString() ? `?${qs.toString()}` : "";
   return apiFetch<Barangay[]>(`/barangays${suffix}`);
 }

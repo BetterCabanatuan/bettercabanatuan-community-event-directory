@@ -14,7 +14,7 @@ import { ToggleGroup, ToggleGroupItem } from "~/components/ui/toggle-group";
 import { getBarangays } from "~/lib/api";
 import { useBarangaysQuery } from "~/lib/queries";
 
-export interface PoblacionOption {
+export interface ClassificationOption {
   key: string;
   label: string;
 }
@@ -26,20 +26,20 @@ export const meta: MetaFunction = () => [
 export async function loader({ request }: LoaderFunctionArgs) {
   const url = new URL(request.url);
   const search = url.searchParams.get("search") || "";
-  const poblacion = url.searchParams.get("poblacion") || "all";
+  const urban = url.searchParams.get("urban") || "all";
 
   const barangays = await getBarangays({
     search: search || undefined,
-    poblacion: poblacion === "all" ? undefined : poblacion,
+    urban: urban === "all" ? undefined : urban,
   });
 
-  return { barangays, search, poblacion };
+  return { barangays, search, urban };
 }
 
-const POBLACION_OPTIONS: PoblacionOption[] = [
+const CLASSIFICATION_OPTIONS: ClassificationOption[] = [
   { key: "all", label: "All (89)" },
-  { key: "true", label: "Poblacion" },
-  { key: "false", label: "Non-Poblacion" },
+  { key: "true", label: "Urban" },
+  { key: "false", label: "Rural" },
 ];
 
 export default function BarangaysDirectoryPage() {
@@ -48,12 +48,12 @@ export default function BarangaysDirectoryPage() {
   const [view, setView] = useState<"grid" | "table">("grid");
 
   const search = searchParams.get("search") ?? initial.search;
-  const poblacion = searchParams.get("poblacion") || initial.poblacion;
+  const urban = searchParams.get("urban") || initial.urban;
 
   const { data: barangays = initial.barangays } = useBarangaysQuery({
     params: {
       search: search || undefined,
-      poblacion: poblacion === "all" ? undefined : poblacion,
+      urban: urban === "all" ? undefined : urban,
     },
     initialData: initial.barangays,
   });
@@ -124,12 +124,12 @@ export default function BarangaysDirectoryPage() {
           variant="outline"
           size="sm"
           spacing={2}
-          value={poblacion}
+          value={urban}
           onValueChange={(value) => {
-            if (value) updateParam("poblacion", value);
+            if (value) updateParam("urban", value);
           }}
         >
-          {POBLACION_OPTIONS.map((opt) => (
+          {CLASSIFICATION_OPTIONS.map((opt) => (
             <ToggleGroupItem key={opt.key} value={opt.key}>
               {opt.label}
             </ToggleGroupItem>
@@ -154,6 +154,11 @@ export default function BarangaysDirectoryPage() {
                     alt={`Barangay ${b.name}, Cabanatuan City`}
                     loading="lazy"
                     className="media-zoom size-full object-cover"
+                    onError={(event) => {
+                      if (b.remoteImageUrl && event.currentTarget.src !== b.remoteImageUrl) {
+                        event.currentTarget.src = b.remoteImageUrl;
+                      }
+                    }}
                   />
                 ) : (
                   <div className="flex size-full items-center justify-center text-xs text-muted-foreground">
@@ -166,7 +171,7 @@ export default function BarangaysDirectoryPage() {
                       variant="secondary"
                       className="bg-card/90 text-foreground backdrop-blur-sm"
                     >
-                      Poblacion
+                      Urban
                     </Badge>
                   )}
                   {(b._count?.events ?? 0) > 0 && (

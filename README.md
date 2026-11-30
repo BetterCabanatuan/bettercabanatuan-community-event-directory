@@ -49,7 +49,7 @@ apps/web/app/routes/
 ## API Endpoints (`http://localhost:4000/api`)
 
 - `GET /api/health`
-- `GET /api/barangays?search=&poblacion=true|false`
+- `GET /api/barangays?search=&urban=true|false`
 - `GET /api/barangays/:slug`
 - `GET /api/events?barangay=&category=&when=all|today|weekend|week&search=`
 - `GET /api/events/:slug`

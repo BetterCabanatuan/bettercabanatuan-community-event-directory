@@ -63,6 +63,11 @@ export function BarangaysTable({ barangays }: BarangaysTableProps) {
                 alt={`Barangay ${b.name}`}
                 loading="lazy"
                 className="h-10 w-14 shrink-0 rounded-md border border-border object-cover"
+                onError={(event) => {
+                  if (b.remoteImageUrl && event.currentTarget.src !== b.remoteImageUrl) {
+                    event.currentTarget.src = b.remoteImageUrl;
+                  }
+                }}
               />
               <div className="flex flex-col">
                 <span className="font-medium text-foreground transition-colors duration-150 group-hover:text-primary">
@@ -90,9 +95,9 @@ export function BarangaysTable({ barangays }: BarangaysTableProps) {
         ),
         cell: ({ row }) =>
           row.original.isPoblacion ? (
-            <Badge variant="secondary">Poblacion</Badge>
+            <Badge variant="secondary">Urban</Badge>
           ) : (
-            <Badge variant="outline">Non-Poblacion</Badge>
+            <Badge variant="outline">Rural</Badge>
           ),
       },
       {

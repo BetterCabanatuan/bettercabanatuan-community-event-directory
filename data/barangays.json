@@ -1,7 +1,7 @@
 [
   {
     "slug": "aduas-centro",
-    "name": "Aduas Centro (Aduas)",
+    "name": "Aduas Centro",
     "isPoblacion": false,
     "imageUrl": "/images/barangays/aduas-centro.jpg",
     "remoteImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/0217ajfChapel_Hall_Aduas_Centro_Cabanatuan_City_Nueva_Ecijafvf_01.jpg/960px-0217ajfChapel_Hall_Aduas_Centro_Cabanatuan_City_Nueva_Ecijafvf_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -25,7 +25,7 @@
     "slug": "aduas-sur",
     "name": "Aduas Sur",
     "isPoblacion": false,
-    "imageUrl": "/images/barangays/aduas-sur.jpg",
+    "imageUrl": "/images/barangays/aduas-sur.jpeg",
     "remoteImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/0134ajfAduas_SurCabanatuan_City%2C_Nueva_Ecija_Chapelfvf_01.jpg/960px-0134ajfAduas_SurCabanatuan_City%2C_Nueva_Ecija_Chapelfvf_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "wikimediaFile": "File:0134ajfAduas SurCabanatuan City, Nueva Ecija Chapelfvf 01.jpg",
     "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:0134ajfAduas_SurCabanatuan_City,_Nueva_Ecija_Chapelfvf_01.jpg",
@@ -133,7 +133,7 @@
   },
   {
     "slug": "barrera-district",
-    "name": "Barrera District (Poblacion)",
+    "name": "Barrera District (Urban)",
     "isPoblacion": true,
     "imageUrl": "/images/barangays/barrera-district.jpg",
     "remoteImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/276jfBarrera_District_Chapel_Cabanatuan_Cityfvf_01.JPG/960px-276jfBarrera_District_Chapel_Cabanatuan_Cityfvf_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -144,7 +144,7 @@
   },
   {
     "slug": "bernardo-district",
-    "name": "Bernardo District (Poblacion)",
+    "name": "Bernardo District (Urban)",
     "isPoblacion": true,
     "imageUrl": "/images/barangays/bernardo-district.jpg",
     "remoteImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/02109jfBernardo_District_Hall_Chapel_Dimasalang_Isla_Matadero_Cabanatuan_Cityfvf_01.JPG/960px-02109jfBernardo_District_Hall_Chapel_Dimasalang_Isla_Matadero_Cabanatuan_Cityfvf_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -166,7 +166,7 @@
   },
   {
     "slug": "bonifacio-district",
-    "name": "Bonifacio District (Poblacion)",
+    "name": "Bonifacio District (Urban)",
     "isPoblacion": true,
     "imageUrl": "/images/barangays/bonifacio-district.jpg",
     "remoteImageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ec/9506ajfWelcome_Chapel_Bonifacio_District_Cabanatuanfvf_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
@@ -265,7 +265,7 @@
   },
   {
     "slug": "city-supermarket",
-    "name": "City Supermarket (Poblacion)",
+    "name": "City Supermarket (Urban)",
     "isPoblacion": true,
     "imageUrl": "/images/barangays/city-supermarket.jpg",
     "remoteImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/City_Supermarket_%28Poblacion%29%2C_Cabanatuan_City%2C_Nueva_Ecija_01.jpg/960px-City_Supermarket_%28Poblacion%29%2C_Cabanatuan_City%2C_Nueva_Ecija_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -320,7 +320,7 @@
   },
   {
     "slug": "dicarma",
-    "name": "Dicarma (Poblacion)",
+    "name": "Dicarma (Urban)",
     "isPoblacion": true,
     "imageUrl": "/images/barangays/dicarma.jpg",
     "remoteImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/9131ajfBarangay_Halls_Villa_Ofelia_Caridad_Cabanatuan_Cityfvf_02.jpg/960px-9131ajfBarangay_Halls_Villa_Ofelia_Caridad_Cabanatuan_Cityfvf_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -331,7 +331,7 @@
   },
   {
     "slug": "dimasalang",
-    "name": "Dimasalang (Poblacion)",
+    "name": "Dimasalang (Urban)",
     "isPoblacion": true,
     "imageUrl": "/images/barangays/dimasalang.jpg",
     "remoteImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/02240jfBernardo_Welcome_Dimasalang_Hall_Chapel_Cabanatuan_Nueva_Ecijafvf_01.JPG/960px-02240jfBernardo_Welcome_Dimasalang_Hall_Chapel_Cabanatuan_Nueva_Ecijafvf_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -353,7 +353,7 @@
   },
   {
     "slug": "fatima",
-    "name": "Fatima (Poblacion)",
+    "name": "Fatima (Urban)",
     "isPoblacion": true,
     "imageUrl": "/images/barangays/fatima.jpg",
     "remoteImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/9556ajfFatima_Rizdelis_Welcome_Cabanatuanfvf_01.jpg/960px-9556ajfFatima_Rizdelis_Welcome_Cabanatuanfvf_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -364,7 +364,7 @@
   },
   {
     "slug": "general-luna",
-    "name": "General Luna (Poblacion)",
+    "name": "General Luna (Urban)",
     "isPoblacion": true,
     "imageUrl": "/images/barangays/general-luna.jpg",
     "remoteImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/09050ajfGeneral_Luna_Padre_Burgos_Barangaysfvf_01.jpg/960px-09050ajfGeneral_Luna_Padre_Burgos_Barangaysfvf_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -408,7 +408,7 @@
   },
   {
     "slug": "isla",
-    "name": "Isla (Poblacion)",
+    "name": "Isla (Urban)",
     "isPoblacion": true,
     "imageUrl": "/images/barangays/isla.jpg",
     "remoteImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/02492jfBernardo_Bridge_Chapel_School_Isla_Cabanatuan_Nueva_Ecijafvf_01.JPG/960px-02492jfBernardo_Bridge_Chapel_School_Isla_Cabanatuan_Nueva_Ecijafvf_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -441,7 +441,7 @@
   },
   {
     "slug": "kapitan-pepe",
-    "name": "Kapitan Pepe (Poblacion)",
+    "name": "Kapitan Pepe (Urban)",
     "isPoblacion": true,
     "imageUrl": "/images/barangays/kapitan-pepe.jpg",
     "remoteImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/9607jfKapitan_Pepe_Welcome_Cabanatuan_Cityfvf_01.JPG/960px-9607jfKapitan_Pepe_Welcome_Cabanatuan_Cityfvf_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -551,7 +551,7 @@
   },
   {
     "slug": "matadero",
-    "name": "Matadero (Poblacion)",
+    "name": "Matadero (Urban)",
     "isPoblacion": true,
     "imageUrl": "/images/barangays/matadero.jpg",
     "remoteImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/02362jfBernardo_Matadero_Hall_School_Cabanatuan_Nueva_Ecijafvf_01.JPG/960px-02362jfBernardo_Matadero_Hall_School_Cabanatuan_Nueva_Ecijafvf_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -584,7 +584,7 @@
   },
   {
     "slug": "melojavilla",
-    "name": "Melojavilla (Poblacion)",
+    "name": "Melojavilla (Urban)",
     "isPoblacion": true,
     "imageUrl": "/images/barangays/melojavilla.jpg",
     "remoteImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/0354jfMelojavilla_Vijandre_Sanbermicristi_Cabanatuan_Cityfvf_01.JPG/960px-0354jfMelojavilla_Vijandre_Sanbermicristi_Cabanatuan_Cityfvf_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -595,7 +595,7 @@
   },
   {
     "slug": "nabao",
-    "name": "Nabao (Poblacion)",
+    "name": "Nabao (Urban)",
     "isPoblacion": true,
     "imageUrl": "/images/barangays/nabao.jpg",
     "remoteImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/02295jfBernardo_Dimasalang_Nabao_Hall_Chapel_Cabanatuan_Nueva_Ecijafvf_01.JPG/960px-02295jfBernardo_Dimasalang_Nabao_Hall_Chapel_Cabanatuan_Nueva_Ecijafvf_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -617,7 +617,7 @@
   },
   {
     "slug": "padre-burgos",
-    "name": "Padre Burgos (Poblacion)",
+    "name": "Padre Burgos (Urban)",
     "isPoblacion": true,
     "imageUrl": "/images/barangays/padre-burgos.jpg",
     "remoteImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/09050ajfGeneral_Luna_Padre_Burgos_Barangaysfvf_02.jpg/960px-09050ajfGeneral_Luna_Padre_Burgos_Barangaysfvf_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -716,7 +716,7 @@
   },
   {
     "slug": "quezon-district",
-    "name": "Quezon District (Poblacion)",
+    "name": "Quezon District (Urban)",
     "isPoblacion": true,
     "imageUrl": "/images/barangays/quezon-district.jpg",
     "remoteImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/0508aQuezon_District_Cabanatuanfvf_01.jpg/960px-0508aQuezon_District_Cabanatuanfvf_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -727,7 +727,7 @@
   },
   {
     "slug": "rizdelis",
-    "name": "Rizdelis (Poblacion)",
+    "name": "Rizdelis (Urban)",
     "isPoblacion": true,
     "imageUrl": "/images/barangays/rizdelis.jpg",
     "remoteImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/9556ajfFatima_Rizdelis_Welcome_Cabanatuanfvf_02.jpg/960px-9556ajfFatima_Rizdelis_Welcome_Cabanatuanfvf_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -815,7 +815,7 @@
   },
   {
     "slug": "sanbermicristi",
-    "name": "Sanbermicristi (Poblacion)",
+    "name": "Sanbermicristi (Urban)",
     "isPoblacion": true,
     "imageUrl": "/images/barangays/sanbermicristi.jpg",
     "remoteImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/0354jfMelojavilla_Vijandre_Sanbermicristi_Cabanatuan_Cityfvf_02.JPG/960px-0354jfMelojavilla_Vijandre_Sanbermicristi_Cabanatuan_Cityfvf_02.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -947,7 +947,7 @@
   },
   {
     "slug": "vijandre-district",
-    "name": "Vijandre District (Poblacion)",
+    "name": "Vijandre District (Urban)",
     "isPoblacion": true,
     "imageUrl": "/images/barangays/vijandre-district.jpg",
     "remoteImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/0354jfMelojavilla_Vijandre_Sanbermicristi_Cabanatuan_Cityfvf_03.JPG/960px-0354jfMelojavilla_Vijandre_Sanbermicristi_Cabanatuan_Cityfvf_03.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -969,7 +969,7 @@
   },
   {
     "slug": "zulueta-district",
-    "name": "Zulueta District (Poblacion)",
+    "name": "Zulueta District (Urban)",
     "isPoblacion": true,
     "imageUrl": "/images/barangays/zulueta-district.jpg",
     "remoteImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/9617jfKapitan_Pepe_Zulueta_Welcome_Cabanatuan_Cityfvf_01.JPG/960px-9617jfKapitan_Pepe_Zulueta_Welcome_Cabanatuan_Cityfvf_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",

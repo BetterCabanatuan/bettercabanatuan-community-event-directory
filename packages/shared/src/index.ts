@@ -59,7 +59,7 @@ export interface BarangayDetail extends Barangay {
 
 export interface BarangayQueryParams {
   search?: string;
-  poblacion?: string;
+  urban?: string;
 }
 
 export interface EventQueryParams {
