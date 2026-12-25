@@ -35,6 +35,8 @@ RUN apt-get update \
 
 COPY --from=build /app /app
 
+RUN mkdir -p /data
+
 EXPOSE 8080
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \

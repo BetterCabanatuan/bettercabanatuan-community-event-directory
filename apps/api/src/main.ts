@@ -4,11 +4,13 @@ import { NestFactory } from "@nestjs/core";
 import type { NestExpressApplication } from "@nestjs/platform-express";
 import { AppModule } from "./app.module";
 import { RateLimitHeadersFilter } from "./common/rate-limit.filter";
+import { isTrustProxyEnabled, trustProxyHops } from "./common/trust-proxy";
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
 
-  app.set("trust proxy", true);
+  const hops = trustProxyHops();
+  app.set("trust proxy", hops > 0 ? hops : isTrustProxyEnabled());
   app.setGlobalPrefix("api");
   app.enableCors({
     origin: process.env.CORS_ORIGIN?.split(",").map((origin) => origin.trim()) ?? [

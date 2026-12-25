@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
 
 interface TurnstileApi {
   render: (
@@ -25,7 +25,11 @@ const SCRIPT_ID = "cf-turnstile-script";
 const SCRIPT_SRC =
   "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 
-export function getTurnstileSiteKey(): string | undefined {
+export function getTurnstileSiteKey(
+  runtimeSiteKey?: string | null
+): string | undefined {
+  const runtime = runtimeSiteKey?.trim();
+  if (runtime) return runtime;
   const key = import.meta.env.VITE_TURNSTILE_SITE_KEY;
   return typeof key === "string" && key.trim() ? key.trim() : undefined;
 }
@@ -57,14 +61,30 @@ function loadTurnstileScript(): Promise<void> {
   });
 }
 
+export interface TurnstileWidgetHandle {
+  reset: () => void;
+}
+
 export interface TurnstileWidgetProps {
+  siteKey: string;
   onToken: (token: string | null) => void;
 }
 
-export function TurnstileWidget({ onToken }: TurnstileWidgetProps) {
+export const TurnstileWidget = forwardRef<
+  TurnstileWidgetHandle,
+  TurnstileWidgetProps
+>(function TurnstileWidget({ siteKey, onToken }, ref) {
   const containerRef = useRef<HTMLDivElement>(null);
   const widgetIdRef = useRef<string | null>(null);
-  const siteKey = getTurnstileSiteKey();
+
+  useImperativeHandle(ref, () => ({
+    reset: () => {
+      if (widgetIdRef.current && window.turnstile) {
+        window.turnstile.reset(widgetIdRef.current);
+      }
+      onToken(null);
+    },
+  }));
 
   useEffect(() => {
     if (!siteKey || !containerRef.current) return;
@@ -91,12 +111,10 @@ export function TurnstileWidget({ onToken }: TurnstileWidgetProps) {
     };
   }, [onToken, siteKey]);
 
-  if (!siteKey) return null;
-
   return (
     <div className="flex flex-col gap-2">
       <p className="text-sm font-medium text-foreground">Anti-spam check</p>
       <div ref={containerRef} />
     </div>
   );
-}
+});

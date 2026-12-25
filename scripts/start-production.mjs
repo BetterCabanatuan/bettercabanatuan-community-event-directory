@@ -22,8 +22,46 @@ function run(command, args, extraEnv = {}) {
   return child;
 }
 
+function headerValue(value) {
+  if (Array.isArray(value)) return value[0]?.trim() || "";
+  return typeof value === "string" ? value.trim() : "";
+}
+
+function socketIp(req) {
+  const raw = req.socket.remoteAddress || "";
+  return raw.startsWith("::ffff:") ? raw.slice(7) : raw;
+}
+
+function resolveClientIp(req) {
+  if (process.env.TRUST_CLOUDFLARE === "true") {
+    const cfConnectingIp = headerValue(req.headers["cf-connecting-ip"]);
+    if (cfConnectingIp) return cfConnectingIp;
+  }
+
+  const hops = Number(process.env.TRUST_PROXY_HOPS ?? 0);
+  if (Number.isInteger(hops) && hops > 0) {
+    const forwarded = headerValue(req.headers["x-forwarded-for"]);
+    if (forwarded) {
+      const parts = forwarded.split(",").map((part) => part.trim()).filter(Boolean);
+      const index = Math.max(0, parts.length - hops);
+      if (parts[index]) return parts[index];
+    }
+  }
+
+  return socketIp(req) || "unknown";
+}
+
 function proxy(req, res, port) {
+  const clientIp = resolveClientIp(req);
   const headers = { ...req.headers, host: `127.0.0.1:${port}` };
+  delete headers["cf-connecting-ip"];
+  delete headers["x-forwarded-for"];
+  delete headers["x-real-ip"];
+  headers["x-forwarded-for"] = clientIp;
+  headers["x-real-ip"] = clientIp;
+  if (process.env.TRUST_CLOUDFLARE === "true") {
+    headers["cf-connecting-ip"] = clientIp;
+  }
   const upstream = http.request(
     {
       hostname: "127.0.0.1",
@@ -49,6 +87,15 @@ function proxy(req, res, port) {
 }
 
 async function prepareDatabase() {
+  const databaseUrl = process.env.DATABASE_URL ?? "";
+  if (databaseUrl.startsWith("file:")) {
+    const filePath = databaseUrl.slice("file:".length);
+    if (filePath.startsWith("/")) {
+      const { mkdirSync } = await import("node:fs");
+      mkdirSync(path.dirname(filePath), { recursive: true });
+    }
+  }
+
   await new Promise((resolve, reject) => {
     const child = spawn(
       "npx",
@@ -86,6 +133,7 @@ run("node", ["--env-file-if-exists=apps/api/.env", "apps/api/dist/main.js"], {
   PORT: String(apiPort),
   HOST: "127.0.0.1",
   NODE_ENV: process.env.NODE_ENV ?? "production",
+  TRUST_PROXY_HOPS: process.env.TRUST_PROXY_HOPS || "1",
 });
 
 run(

@@ -31,14 +31,17 @@ The HTTP redirect to the parent domain also means visitors who type `http://even
 
 1. **Deploy this app** to a host that can run Node and keep a persistent disk (SQLite) or attach PostgreSQL.
    - Docker: `docker compose up --build`
-   - Railway: connect the repo; `railway.json` builds the Dockerfile. Attach a volume at `/data` and set `DATABASE_URL=file:/data/prod.db`.
-   - Render: `render.yaml` is included. Set the secret env vars in the dashboard.
+   - Railway: connect the repo; `railway.json` builds the Dockerfile. In the Railway service settings, attach a persistent volume mounted at `/data` and set `DATABASE_URL=file:/data/prod.db`. The image creates `/data` on boot so migrate can run even before the volume is attached, but production data still needs that volume.
+   - Render: `render.yaml` is included and mounts a disk at `/data`. Set the secret env vars in the dashboard.
 2. **Set production env vars** (never commit them):
    - `NODE_ENV=production`
    - `DATABASE_URL` (persistent SQLite path or Postgres URL)
    - `ADMIN_SECRET` (long random value)
    - `TURNSTILE_SECRET_KEY`
-   - `VITE_TURNSTILE_SITE_KEY` (must be present at **image/build** time)
+   - `TURNSTILE_SITE_KEY` (runtime; the submit page reads this from `GET /api/config`)
+   - `VITE_TURNSTILE_SITE_KEY` (optional build-time fallback)
+   - `TRUST_CLOUDFLARE=true` when the origin sits behind Cloudflare
+   - `TRUST_PROXY_HOPS=1` behind the combined production gateway
    - `CORS_ORIGIN=https://events.bettercabanatuan.org`
    - `SEED_ON_BOOT=true` on first boot if the database is empty, then turn it off
 3. **Create a Cloudflare Turnstile widget** for `events.bettercabanatuan.org` and paste the site/secret keys.
@@ -73,6 +76,8 @@ Build-time web variables:
 VITE_API_BASE_URL=/api
 VITE_TURNSTILE_SITE_KEY=your-site-key
 ```
+
+The submit form also loads the site key at runtime from `GET /api/config`, so Render/Railway/Docker can set `TURNSTILE_SITE_KEY` without rebuilding the image.
 
 ## SQLite vs PostgreSQL
 

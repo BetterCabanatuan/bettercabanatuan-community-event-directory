@@ -17,8 +17,20 @@ class HealthController {
   }
 }
 
+@Controller("config")
+class ConfigController {
+  @Get()
+  getPublicConfig() {
+    const turnstileSiteKey =
+      process.env.TURNSTILE_SITE_KEY?.trim() ||
+      process.env.VITE_TURNSTILE_SITE_KEY?.trim() ||
+      null;
+    return { turnstileSiteKey };
+  }
+}
+
 @Module({
   imports: [CommonModule, PrismaModule, BarangaysModule, EventsModule, AdminModule],
-  controllers: [HealthController],
+  controllers: [HealthController, ConfigController],
 })
 export class AppModule {}

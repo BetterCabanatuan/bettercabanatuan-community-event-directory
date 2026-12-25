@@ -15,8 +15,14 @@ services:
         sync: false
       - key: TURNSTILE_SECRET_KEY
         sync: false
+      - key: TURNSTILE_SITE_KEY
+        sync: false
       - key: VITE_TURNSTILE_SITE_KEY
         sync: false
+      - key: TRUST_CLOUDFLARE
+        value: "true"
+      - key: TRUST_PROXY_HOPS
+        value: "1"
     disk:
       name: events-data
       mountPath: /data

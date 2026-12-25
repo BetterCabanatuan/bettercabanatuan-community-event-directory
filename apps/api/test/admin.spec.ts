@@ -21,6 +21,8 @@ describe("Admin moderation API", () => {
     resetRateLimits(app);
     process.env.ADMIN_SECRET = adminSecret;
     delete process.env.ADMIN_TOKEN;
+    delete process.env.TRUST_CLOUDFLARE;
+    delete process.env.TRUST_PROXY_HOPS;
     await prisma.event.deleteMany();
   });
 
@@ -137,7 +139,26 @@ describe("Admin moderation API", () => {
     expect(gone).toBeNull();
   });
 
+  it("rate limits failed admin endpoint auth attempts", async () => {
+    process.env.TRUST_CLOUDFLARE = "true";
+    const ip = "192.0.2.55";
+    for (let i = 0; i < 3; i += 1) {
+      await request(app.getHttpServer())
+        .get("/api/admin/events")
+        .set("CF-Connecting-IP", ip)
+        .set("Authorization", "Bearer wrong-secret")
+        .expect(401);
+    }
+
+    await request(app.getHttpServer())
+      .get("/api/admin/events")
+      .set("CF-Connecting-IP", ip)
+      .set("Authorization", "Bearer wrong-secret")
+      .expect(429);
+  });
+
   it("rate limits admin login attempts", async () => {
+    process.env.TRUST_CLOUDFLARE = "true";
     const ip = "192.0.2.44";
     for (let i = 0; i < 3; i += 1) {
       await request(app.getHttpServer())

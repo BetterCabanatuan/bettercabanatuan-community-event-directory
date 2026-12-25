@@ -7,6 +7,7 @@ import path from "node:path";
 import { AppModule } from "../src/app.module";
 import { RateLimitHeadersFilter } from "../src/common/rate-limit.filter";
 import { RateLimitService } from "../src/common/rate-limit.service";
+import { isTrustProxyEnabled, trustProxyHops } from "../src/common/trust-proxy";
 import { PrismaService } from "../src/prisma/prisma.service";
 
 const apiRoot = path.resolve(__dirname, "..");
@@ -30,7 +31,8 @@ export async function createTestApp(): Promise<NestExpressApplication> {
   }).compile();
 
   const app = moduleRef.createNestApplication<NestExpressApplication>();
-  app.set("trust proxy", true);
+  const hops = trustProxyHops();
+  app.set("trust proxy", hops > 0 ? hops : isTrustProxyEnabled());
   app.setGlobalPrefix("api");
   app.useGlobalPipes(
     new ValidationPipe({

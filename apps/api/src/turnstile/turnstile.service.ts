@@ -49,6 +49,7 @@ export class TurnstileService {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body,
+        signal: AbortSignal.timeout(5000),
       });
       payload = (await response.json()) as SiteverifyResponse;
     } catch {

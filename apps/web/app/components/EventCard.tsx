@@ -8,6 +8,7 @@ import {
   formatTime,
   ORGANIZER_BADGE,
 } from "~/lib/api";
+import { safeMediaUrl } from "~/lib/safe-url";
 
 export interface EventCardProps {
   event: CommunityEvent;
@@ -20,7 +21,8 @@ export function EventCard({ event }: EventCardProps) {
   };
   const orgBadge =
     ORGANIZER_BADGE[event.organizerType] ?? ORGANIZER_BADGE.COMMUNITY;
-  const thumb = event.posterUrl || event.barangay?.imageUrl || null;
+  const thumb =
+    safeMediaUrl(event.posterUrl) || safeMediaUrl(event.barangay?.imageUrl) || null;
 
   return (
     <Link

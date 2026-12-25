@@ -19,6 +19,8 @@ describe("Public events API", () => {
   beforeEach(() => {
     resetRateLimits(app);
     delete process.env.TURNSTILE_SECRET_KEY;
+    delete process.env.TRUST_CLOUDFLARE;
+    delete process.env.TRUST_PROXY_HOPS;
     process.env.NODE_ENV = "test";
   });
 
@@ -120,7 +122,55 @@ describe("Public events API", () => {
     expect(barangaySlugs).not.toContain(rejected.slug);
   });
 
+  it("rejects javascript: poster and source URLs", async () => {
+    await request(app.getHttpServer())
+      .post("/api/events")
+      .send(
+        sampleSubmission({
+          title: "Unsafe poster event",
+          posterUrl: "javascript:alert(1)",
+        })
+      )
+      .expect(400);
+
+    await request(app.getHttpServer())
+      .post("/api/events")
+      .send(
+        sampleSubmission({
+          title: "Unsafe source event",
+          sourceUrl: "javascript:alert(1)",
+        })
+      )
+      .expect(400);
+  });
+
+  it("exposes the Turnstile site key at runtime", async () => {
+    process.env.TURNSTILE_SITE_KEY = "runtime-site-key";
+    const response = await request(app.getHttpServer())
+      .get("/api/config")
+      .expect(200);
+    expect(response.body.turnstileSiteKey).toBe("runtime-site-key");
+    delete process.env.TURNSTILE_SITE_KEY;
+  });
+
+  it("ignores spoofed CF-Connecting-IP headers when Cloudflare trust is off", async () => {
+    for (let i = 0; i < 3; i += 1) {
+      await request(app.getHttpServer())
+        .post("/api/events")
+        .set("CF-Connecting-IP", `198.51.100.${30 + i}`)
+        .send(sampleSubmission({ title: `Spoofed submit ${i + 40}` }))
+        .expect(201);
+    }
+
+    await request(app.getHttpServer())
+      .post("/api/events")
+      .set("CF-Connecting-IP", "203.0.113.200")
+      .send(sampleSubmission({ title: "Spoofed overflow submit" }))
+      .expect(429);
+  });
+
   it("rate limits public submissions and honors CF-Connecting-IP", async () => {
+    process.env.TRUST_CLOUDFLARE = "true";
     const ip = "198.51.100.20";
     for (let i = 0; i < 3; i += 1) {
       await request(app.getHttpServer())
@@ -147,6 +197,7 @@ describe("Public events API", () => {
   });
 
   it("uses the first X-Forwarded-For hop when Cloudflare headers are absent", async () => {
+    process.env.TRUST_PROXY_HOPS = "1";
     const forwarded = "203.0.113.77, 10.0.0.1";
     for (let i = 0; i < 3; i += 1) {
       await request(app.getHttpServer())

@@ -33,6 +33,8 @@ import {
   getEventBySlug,
   ORGANIZER_BADGE,
 } from "~/lib/api";
+import { escapeIcsText } from "~/lib/ics";
+import { isSafeHttpUrl, safeMediaUrl } from "~/lib/safe-url";
 import { useEventQuery } from "~/lib/queries";
 
 export const meta: MetaFunction<typeof loader> = ({ data }) => [
@@ -64,7 +66,9 @@ export default function EventDetailPage() {
   const orgBadge =
     ORGANIZER_BADGE[event.organizerType] ?? ORGANIZER_BADGE.COMMUNITY;
 
-  const poster = event.posterUrl || event.barangay?.imageUrl || null;
+  const poster =
+    safeMediaUrl(event.posterUrl) || safeMediaUrl(event.barangay?.imageUrl) || null;
+  const sourceUrl = isSafeHttpUrl(event.sourceUrl) ? event.sourceUrl : null;
 
   const fullDate = new Intl.DateTimeFormat("en-PH", {
     weekday: "long",
@@ -105,9 +109,9 @@ export default function EventDetailPage() {
       "BEGIN:VEVENT",
       `DTSTART:${start}`,
       `DTEND:${end}`,
-      `SUMMARY:${event.title}`,
-      `LOCATION:${event.venue}`,
-      `DESCRIPTION:${event.description.replace(/\n/g, "\\n")}`,
+      `SUMMARY:${escapeIcsText(event.title)}`,
+      `LOCATION:${escapeIcsText(event.venue)}`,
+      `DESCRIPTION:${escapeIcsText(event.description)}`,
       "END:VEVENT",
       "END:VCALENDAR",
     ].join("\r\n");
@@ -296,10 +300,10 @@ export default function EventDetailPage() {
             <p className="max-w-[68ch] whitespace-pre-line text-sm leading-relaxed text-foreground/85">
               {event.description}
             </p>
-            {event.sourceUrl && (
+            {sourceUrl && (
               <div>
                 <Button asChild variant="link" size="sm" className="px-0">
-                  <a href={event.sourceUrl} target="_blank" rel="noreferrer">
+                  <a href={sourceUrl} target="_blank" rel="noreferrer">
                     View original announcement
                     <ExternalLink data-icon="inline-end" />
                   </a>

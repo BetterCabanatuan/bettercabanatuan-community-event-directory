@@ -80,7 +80,10 @@ See [`.env.example`](.env.example), [`apps/api/.env.example`](apps/api/.env.exam
 | `CORS_ORIGIN` | API | Comma-separated allowed browser origins. |
 | `ADMIN_SECRET` | API | Required admin unlock secret. `ADMIN_TOKEN` is accepted as an alias. Admin routes fail closed if unset. |
 | `TURNSTILE_SECRET_KEY` | API | Cloudflare Turnstile secret. Optional in development/test; required in production. |
-| `VITE_TURNSTILE_SITE_KEY` | Web build | Public Turnstile site key for the submission form. |
+| `TURNSTILE_SITE_KEY` | API | Public Turnstile site key served at runtime by `GET /api/config`. |
+| `VITE_TURNSTILE_SITE_KEY` | Web build | Optional build-time fallback for the submission form. |
+| `TRUST_CLOUDFLARE` | Gateway / API | Set `true` only when traffic is behind Cloudflare so `CF-Connecting-IP` can be trusted. |
+| `TRUST_PROXY_HOPS` | Gateway / API | Number of trusted proxy hops. The production gateway sets this to `1` for the API. |
 | `VITE_API_BASE_URL` | Web build | Browser API base. Use `/api` behind the production gateway. |
 | `API_BASE_URL` | Web SSR | Server-side API base used by React Router loaders. |
 | `RATE_LIMIT_*` | API | Optional overrides for submission and admin-login limits. |

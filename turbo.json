@@ -12,6 +12,9 @@
     "ADMIN_SECRET",
     "ADMIN_TOKEN",
     "TURNSTILE_SECRET_KEY",
+    "TURNSTILE_SITE_KEY",
+    "TRUST_CLOUDFLARE",
+    "TRUST_PROXY_HOPS",
     "HOST"
   ],
   "tasks": {

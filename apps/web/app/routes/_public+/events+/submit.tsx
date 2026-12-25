@@ -1,6 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AlertCircle, ArrowLeft, CalendarCheck2, CheckCircle2 } from "lucide-react";
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import {
   Link,
@@ -9,7 +9,11 @@ import {
   type MetaFunction,
 } from "react-router";
 import { toast } from "sonner";
-import { getTurnstileSiteKey, TurnstileWidget } from "~/components/TurnstileWidget";
+import {
+  getTurnstileSiteKey,
+  TurnstileWidget,
+  type TurnstileWidgetHandle,
+} from "~/components/TurnstileWidget";
 import { Alert, AlertDescription, AlertTitle } from "~/components/ui/alert";
 import { Button } from "~/components/ui/button";
 import {
@@ -34,7 +38,12 @@ import {
 } from "~/components/ui/native-select";
 import { Spinner } from "~/components/ui/spinner";
 import { Textarea } from "~/components/ui/textarea";
-import { CATEGORY_META, getBarangays, ORGANIZER_BADGE } from "~/lib/api";
+import {
+  CATEGORY_META,
+  getBarangays,
+  getPublicConfig,
+  ORGANIZER_BADGE,
+} from "~/lib/api";
 import { useBarangaysQuery, useCreateEventMutation } from "~/lib/queries";
 import {
   type CreateEventFormValues,
@@ -50,8 +59,15 @@ export const meta: MetaFunction = () => [
 export async function loader({ request }: LoaderFunctionArgs) {
   const url = new URL(request.url);
   const preselectedBarangay = url.searchParams.get("barangay") || "city-wide";
-  const barangays = await getBarangays();
-  return { barangays, preselectedBarangay };
+  const [barangays, config] = await Promise.all([
+    getBarangays(),
+    getPublicConfig().catch(() => ({ turnstileSiteKey: null })),
+  ]);
+  return {
+    barangays,
+    preselectedBarangay,
+    turnstileSiteKey: getTurnstileSiteKey(config.turnstileSiteKey) ?? null,
+  };
 }
 
 export default function SubmitEventPage() {
@@ -63,7 +79,8 @@ export default function SubmitEventPage() {
 
   const createMutation = useCreateEventMutation();
   const todayStr = new Date().toISOString().split("T")[0];
-  const turnstileSiteKey = getTurnstileSiteKey();
+  const turnstileSiteKey = initial.turnstileSiteKey;
+  const turnstileRef = useRef<TurnstileWidgetHandle>(null);
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   const [submittedTitle, setSubmittedTitle] = useState<string | null>(null);
   const handleTurnstileToken = useCallback((token: string | null) => {
@@ -100,11 +117,16 @@ export default function SubmitEventPage() {
       return;
     }
 
-    await createMutation.mutateAsync(
-      withTurnstileToken(toCreateEventPayload(values), turnstileToken)
-    );
-    setSubmittedTitle(values.title.trim());
-    toast.success("Event received and pending review.");
+    try {
+      await createMutation.mutateAsync(
+        withTurnstileToken(toCreateEventPayload(values), turnstileToken)
+      );
+      setSubmittedTitle(values.title.trim());
+      toast.success("Event received and pending review.");
+    } catch {
+      setTurnstileToken(null);
+      turnstileRef.current?.reset();
+    }
   };
 
   const busy = isSubmitting || createMutation.isPending;
@@ -383,7 +405,11 @@ export default function SubmitEventPage() {
               />
 
               {turnstileSiteKey ? (
-                <TurnstileWidget onToken={handleTurnstileToken} />
+                <TurnstileWidget
+                  ref={turnstileRef}
+                  siteKey={turnstileSiteKey}
+                  onToken={handleTurnstileToken}
+                />
               ) : (
                 <p className="text-xs text-muted-foreground">
                   Anti-spam verification is skipped in local development until

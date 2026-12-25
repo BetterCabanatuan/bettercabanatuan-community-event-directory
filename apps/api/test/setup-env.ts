@@ -8,3 +8,5 @@ process.env.RATE_LIMIT_ADMIN_WINDOW_MS = "60000";
 delete process.env.TURNSTILE_SECRET_KEY;
 delete process.env.ADMIN_TOKEN;
 delete process.env.RATE_LIMIT_DISABLED;
+delete process.env.TRUST_CLOUDFLARE;
+delete process.env.TRUST_PROXY_HOPS;

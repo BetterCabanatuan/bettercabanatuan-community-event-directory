@@ -154,6 +154,14 @@ export function createEvent(payload: CreateEventPayload): Promise<CommunityEvent
   });
 }
 
+export interface PublicConfig {
+  turnstileSiteKey: string | null;
+}
+
+export function getPublicConfig(): Promise<PublicConfig> {
+  return apiFetch<PublicConfig>("/config");
+}
+
 function adminHeaders(secret: string): HeadersInit {
   return { Authorization: `Bearer ${secret}` };
 }

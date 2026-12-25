@@ -6,6 +6,8 @@ import {
   UnauthorizedException,
 } from "@nestjs/common";
 import type { Request } from "express";
+import { getClientIp } from "../common/client-ip";
+import { RateLimitService, readPositiveInt } from "../common/rate-limit.service";
 import { timingSafeEqualString } from "../common/timing-safe";
 import { getConfiguredAdminSecret } from "./admin-secret";
 
@@ -26,6 +28,8 @@ function extractProvidedSecret(req: Request): string | undefined {
 
 @Injectable()
 export class AdminAuthGuard implements CanActivate {
+  constructor(private readonly rateLimit: RateLimitService) {}
+
   canActivate(context: ExecutionContext): boolean {
     const configured = getConfiguredAdminSecret();
     if (!configured) {
@@ -37,6 +41,11 @@ export class AdminAuthGuard implements CanActivate {
     const req = context.switchToHttp().getRequest<Request>();
     const provided = extractProvidedSecret(req);
     if (!provided || !timingSafeEqualString(provided, configured)) {
+      this.rateLimit.consume({
+        key: `admin-auth:${getClientIp(req)}`,
+        limit: readPositiveInt("RATE_LIMIT_ADMIN_MAX", 10),
+        windowMs: readPositiveInt("RATE_LIMIT_ADMIN_WINDOW_MS", 15 * 60 * 1000),
+      });
       throw new UnauthorizedException("Invalid admin credentials.");
     }
 
