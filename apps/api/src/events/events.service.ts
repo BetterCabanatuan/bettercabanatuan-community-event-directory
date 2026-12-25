@@ -1,3 +1,4 @@
+import { randomBytes } from "node:crypto";
 import type { EventQueryParams } from "@bettercabanatuan/shared";
 import { BadRequestException, Injectable, NotFoundException } from "@nestjs/common";
 import { Prisma } from "@prisma/client";
@@ -78,8 +79,8 @@ export class EventsService {
   }
 
   async findBySlug(slug: string) {
-    const event = await this.prisma.event.findUnique({
-      where: { slug },
+    const event = await this.prisma.event.findFirst({
+      where: { slug, status: "PUBLISHED" },
       include: { barangay: true },
     });
 
@@ -103,7 +104,7 @@ export class EventsService {
     }
 
     const baseSlug = slugify(dto.title) || "community-event";
-    const uniqueSlug = `${baseSlug}-${Date.now().toString(36).slice(-4)}`;
+    const uniqueSlug = await this.allocateSlug(baseSlug);
 
     return this.prisma.event.create({
       data: {
@@ -122,9 +123,21 @@ export class EventsService {
         sourceUrl: dto.sourceUrl?.trim() || null,
         mapsQuery: dto.mapsQuery?.trim() || `${dto.venue.trim()}, Cabanatuan City`,
         barangayId,
-        status: "PUBLISHED",
+        status: "PENDING",
       },
       include: { barangay: true },
     });
+  }
+
+  private async allocateSlug(baseSlug: string): Promise<string> {
+    for (let attempt = 0; attempt < 5; attempt += 1) {
+      const candidate = `${baseSlug}-${randomBytes(4).toString("hex")}`;
+      const existing = await this.prisma.event.findUnique({
+        where: { slug: candidate },
+        select: { id: true },
+      });
+      if (!existing) return candidate;
+    }
+    return `${baseSlug}-${randomBytes(8).toString("hex")}`;
   }
 }

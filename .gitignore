@@ -4,6 +4,9 @@ dist/
 build/
 .react-router/
 .env
+.env.*
+!.env.example
+!**/.env.example
 *.db
 *.db-journal
 .DS_Store

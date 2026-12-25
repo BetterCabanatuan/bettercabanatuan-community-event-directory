@@ -80,3 +80,13 @@ export function toCreateEventPayload(
     sourceUrl: values.sourceUrl.trim() || undefined,
   };
 }
+
+export function withTurnstileToken(
+  payload: CreateEventPayload,
+  turnstileToken?: string | null
+): CreateEventPayload {
+  return {
+    ...payload,
+    turnstileToken: turnstileToken?.trim() || undefined,
+  };
+}

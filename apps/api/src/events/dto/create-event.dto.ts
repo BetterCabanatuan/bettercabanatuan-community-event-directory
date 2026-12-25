@@ -8,9 +8,11 @@ import {
   IsIn,
   IsOptional,
   IsString,
+  IsUrl,
   MaxLength,
   MinLength,
 } from "class-validator";
+import { Transform } from "class-transformer";
 
 export class CreateEventDto {
   @IsString()
@@ -62,14 +64,26 @@ export class CreateEventDto {
   barangaySlug?: string;
 
   @IsOptional()
-  @IsString()
+  @Transform(({ value }) =>
+    typeof value === "string" && value.trim() === "" ? undefined : value
+  )
+  @IsUrl({ protocols: ["http", "https"], require_protocol: true })
+  @MaxLength(2048)
   posterUrl?: string;
 
   @IsOptional()
-  @IsString()
+  @Transform(({ value }) =>
+    typeof value === "string" && value.trim() === "" ? undefined : value
+  )
+  @IsUrl({ protocols: ["http", "https"], require_protocol: true })
+  @MaxLength(2048)
   sourceUrl?: string;
 
   @IsOptional()
   @IsString()
   mapsQuery?: string;
+
+  @IsOptional()
+  @IsString()
+  turnstileToken?: string;
 }

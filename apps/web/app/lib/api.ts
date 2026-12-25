@@ -6,6 +6,9 @@ import type {
   CommunityEvent,
   CreateEventPayload,
   EventQueryParams,
+  AdminEventQueryParams,
+  AdminSessionPayload,
+  AdminSessionResponse,
 } from "@bettercabanatuan/shared";
 
 export type {
@@ -16,6 +19,9 @@ export type {
   CommunityEvent,
   CreateEventPayload,
   EventQueryParams,
+  AdminEventQueryParams,
+  AdminSessionPayload,
+  AdminSessionResponse,
 };
 
 export interface CategoryStyle {
@@ -82,6 +88,19 @@ export const ORGANIZER_BADGE: Record<string, OrganizerBadgeStyle> = {
   },
 };
 
+function parseApiError(body: string, status: number): string {
+  try {
+    const parsed = JSON.parse(body) as { message?: string | string[] };
+    if (Array.isArray(parsed.message)) return parsed.message.join(", ");
+    if (typeof parsed.message === "string" && parsed.message.trim()) {
+      return parsed.message;
+    }
+  } catch {
+    // Keep the raw body when the API did not return JSON.
+  }
+  return body || `Request failed (${status})`;
+}
+
 async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${getApiBaseUrl()}${path}`, {
     ...init,
@@ -93,10 +112,11 @@ async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
 
   if (!res.ok) {
     const body = await res.text().catch(() => "");
+    const message = parseApiError(body, res.status);
     if (typeof window === "undefined") {
-      throw new Response(body || res.statusText, { status: res.status });
+      throw new Response(message, { status: res.status });
     }
-    throw new Error(body || `Request failed (${res.status})`);
+    throw new Error(message);
   }
   return res.json() as Promise<T>;
 }
@@ -131,6 +151,73 @@ export function createEvent(payload: CreateEventPayload): Promise<CommunityEvent
   return apiFetch<CommunityEvent>("/events", {
     method: "POST",
     body: JSON.stringify(payload),
+  });
+}
+
+export interface PublicConfig {
+  turnstileSiteKey: string | null;
+}
+
+export function getPublicConfig(): Promise<PublicConfig> {
+  return apiFetch<PublicConfig>("/config");
+}
+
+function adminHeaders(secret: string): HeadersInit {
+  return { Authorization: `Bearer ${secret}` };
+}
+
+export function unlockAdmin(payload: AdminSessionPayload): Promise<AdminSessionResponse> {
+  return apiFetch<AdminSessionResponse>("/admin/session", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export function checkAdminSession(secret: string): Promise<AdminSessionResponse> {
+  return apiFetch<AdminSessionResponse>("/admin/session", {
+    headers: adminHeaders(secret),
+  });
+}
+
+export function getAdminEvents(
+  secret: string,
+  params?: AdminEventQueryParams
+): Promise<CommunityEvent[]> {
+  const qs = new URLSearchParams();
+  if (params?.status) qs.set("status", params.status);
+  const suffix = qs.toString() ? `?${qs.toString()}` : "";
+  return apiFetch<CommunityEvent[]>(`/admin/events${suffix}`, {
+    headers: adminHeaders(secret),
+  });
+}
+
+export function approveAdminEvent(
+  secret: string,
+  id: number
+): Promise<CommunityEvent> {
+  return apiFetch<CommunityEvent>(`/admin/events/${id}/approve`, {
+    method: "POST",
+    headers: adminHeaders(secret),
+  });
+}
+
+export function rejectAdminEvent(
+  secret: string,
+  id: number
+): Promise<CommunityEvent> {
+  return apiFetch<CommunityEvent>(`/admin/events/${id}/reject`, {
+    method: "POST",
+    headers: adminHeaders(secret),
+  });
+}
+
+export function deleteAdminEvent(
+  secret: string,
+  id: number
+): Promise<{ ok: true; id: number }> {
+  return apiFetch<{ ok: true; id: number }>(`/admin/events/${id}`, {
+    method: "DELETE",
+    headers: adminHeaders(secret),
   });
 }
 

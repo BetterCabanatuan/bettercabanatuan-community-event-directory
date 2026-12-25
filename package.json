@@ -12,6 +12,9 @@
     "dev:web": "turbo run dev --filter=@bettercabanatuan/web",
     "build": "turbo run build",
     "typecheck": "turbo run typecheck",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "start": "node scripts/start-production.mjs",
     "db:generate": "turbo run db:generate --filter=@bettercabanatuan/api",
     "db:push": "turbo run db:push --filter=@bettercabanatuan/api",
     "db:seed": "turbo run db:seed --filter=@bettercabanatuan/api",
@@ -19,6 +22,10 @@
     "fetch:barangay-images": "node scripts/fetch-barangay-images.mjs"
   },
   "devDependencies": {
-    "turbo": "^2.11.13"
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "turbo": "^2.11.13",
+    "typescript-eslint": "^8.77.0"
   }
 }

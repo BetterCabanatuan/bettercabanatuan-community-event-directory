@@ -262,6 +262,7 @@ async function main() {
         isCityWide: ev.isCityWide,
         mapsQuery: ev.mapsQuery,
         barangayId,
+        status: "PUBLISHED",
       },
     });
   }
