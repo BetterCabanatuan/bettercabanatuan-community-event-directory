@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: bettercabanatuan-events
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        value: file:/data/prod.db
+      - key: CORS_ORIGIN
+        value: https://events.bettercabanatuan.org
+      - key: ADMIN_SECRET
+        sync: false
+      - key: TURNSTILE_SECRET_KEY
+        sync: false
+      - key: VITE_TURNSTILE_SITE_KEY
+        sync: false
+    disk:
+      name: events-data
+      mountPath: /data
+      sizeGB: 1

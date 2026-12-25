@@ -1,0 +1,10 @@
+process.env.NODE_ENV = "test";
+process.env.DATABASE_URL = "file:./test.db";
+process.env.ADMIN_SECRET = "test-admin-secret";
+process.env.RATE_LIMIT_SUBMIT_MAX = "3";
+process.env.RATE_LIMIT_SUBMIT_WINDOW_MS = "60000";
+process.env.RATE_LIMIT_ADMIN_MAX = "3";
+process.env.RATE_LIMIT_ADMIN_WINDOW_MS = "60000";
+delete process.env.TURNSTILE_SECRET_KEY;
+delete process.env.ADMIN_TOKEN;
+delete process.env.RATE_LIMIT_DISABLED;

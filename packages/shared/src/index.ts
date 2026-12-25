@@ -13,6 +13,14 @@ export const ORGANIZER_TYPE_VALUES = [
   "COMMUNITY",
 ] as const;
 
+export const EVENT_STATUS_VALUES = [
+  "PENDING",
+  "PUBLISHED",
+  "REJECTED",
+] as const;
+
+export type EventStatus = (typeof EVENT_STATUS_VALUES)[number];
+
 export interface BarangayEventCount {
   events: number;
 }
@@ -84,4 +92,17 @@ export interface CreateEventPayload {
   posterUrl?: string;
   sourceUrl?: string;
   mapsQuery?: string;
+  turnstileToken?: string;
+}
+
+export interface AdminEventQueryParams {
+  status?: EventStatus | "all";
+}
+
+export interface AdminSessionPayload {
+  secret: string;
+}
+
+export interface AdminSessionResponse {
+  ok: true;
 }

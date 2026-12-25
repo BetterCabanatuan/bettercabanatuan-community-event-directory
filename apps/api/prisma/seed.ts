@@ -247,6 +247,7 @@ async function main() {
         isCityWide: ev.isCityWide,
         mapsQuery: ev.mapsQuery,
         barangayId,
+        status: "PUBLISHED",
       },
       create: {
         slug: ev.slug,
@@ -262,6 +263,7 @@ async function main() {
         isCityWide: ev.isCityWide,
         mapsQuery: ev.mapsQuery,
         barangayId,
+        status: "PUBLISHED",
       },
     });
   }

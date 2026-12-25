@@ -175,7 +175,9 @@ export default function HomeLandingPage() {
     if (filters.barangay && filters.barangay !== "all") {
       try {
         localStorage.setItem("bc_home_barangay", filters.barangay);
-      } catch {}
+      } catch {
+        // Ignore storage failures in private browsing or locked-down clients.
+      }
     }
   }, [filters.barangay]);
 

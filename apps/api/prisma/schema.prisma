@@ -43,7 +43,7 @@ model Event {
   sourceUrl     String?
   mapsQuery     String?
   isCityWide    Boolean   @default(false)
-  status        String    @default("PUBLISHED") // PUBLISHED | PENDING
+  status        String    @default("PENDING") // PENDING | PUBLISHED | REJECTED
   barangayId    Int?
   barangay      Barangay? @relation(fields: [barangayId], references: [id], onDelete: SetNull)
   createdAt     DateTime  @default(now())

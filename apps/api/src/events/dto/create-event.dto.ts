@@ -72,4 +72,8 @@ export class CreateEventDto {
   @IsOptional()
   @IsString()
   mapsQuery?: string;
+
+  @IsOptional()
+  @IsString()
+  turnstileToken?: string;
 }

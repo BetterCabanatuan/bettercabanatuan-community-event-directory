@@ -1,0 +1,12 @@
+node_modules
+**/node_modules
+**/.turbo
+**/dist
+**/build
+**/.react-router
+.git
+.env
+**/.env
+*.db
+**/*.db
+**/*.db-journal

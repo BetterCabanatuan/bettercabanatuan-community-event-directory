@@ -1,14 +1,15 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { AlertCircle, ArrowLeft, CalendarCheck2 } from "lucide-react";
+import { AlertCircle, ArrowLeft, CalendarCheck2, CheckCircle2 } from "lucide-react";
+import { useCallback, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import {
   Link,
   useLoaderData,
-  useNavigate,
   type LoaderFunctionArgs,
   type MetaFunction,
 } from "react-router";
 import { toast } from "sonner";
+import { getTurnstileSiteKey, TurnstileWidget } from "~/components/TurnstileWidget";
 import { Alert, AlertDescription, AlertTitle } from "~/components/ui/alert";
 import { Button } from "~/components/ui/button";
 import {
@@ -39,6 +40,7 @@ import {
   type CreateEventFormValues,
   createEventSchema,
   toCreateEventPayload,
+  withTurnstileToken,
 } from "~/lib/schemas/event.schema";
 
 export const meta: MetaFunction = () => [
@@ -54,7 +56,6 @@ export async function loader({ request }: LoaderFunctionArgs) {
 
 export default function SubmitEventPage() {
   const initial = useLoaderData<typeof loader>();
-  const navigate = useNavigate();
 
   const { data: barangays = initial.barangays } = useBarangaysQuery({
     initialData: initial.barangays,
@@ -62,6 +63,12 @@ export default function SubmitEventPage() {
 
   const createMutation = useCreateEventMutation();
   const todayStr = new Date().toISOString().split("T")[0];
+  const turnstileSiteKey = getTurnstileSiteKey();
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const [submittedTitle, setSubmittedTitle] = useState<string | null>(null);
+  const handleTurnstileToken = useCallback((token: string | null) => {
+    setTurnstileToken(token);
+  }, []);
 
   const {
     register,
@@ -88,14 +95,63 @@ export default function SubmitEventPage() {
   });
 
   const onSubmit = async (values: CreateEventFormValues) => {
-    const created = await createMutation.mutateAsync(
-      toCreateEventPayload(values)
+    if (turnstileSiteKey && !turnstileToken) {
+      toast.error("Please complete the anti-spam check before submitting.");
+      return;
+    }
+
+    await createMutation.mutateAsync(
+      withTurnstileToken(toCreateEventPayload(values), turnstileToken)
     );
-    toast.success("Event published.");
-    navigate(`/events/${created.slug}`);
+    setSubmittedTitle(values.title.trim());
+    toast.success("Event received and pending review.");
   };
 
   const busy = isSubmitting || createMutation.isPending;
+
+  if (submittedTitle) {
+    return (
+      <div className="mx-auto flex max-w-2xl flex-col gap-6">
+        <Card className="border border-border shadow-none ring-0">
+          <CardHeader>
+            <div className="flex items-center gap-3">
+              <div className="flex size-10 shrink-0 items-center justify-center rounded-md bg-secondary text-civic-green">
+                <CheckCircle2 className="size-5" aria-hidden="true" />
+              </div>
+              <div className="flex flex-col gap-0.5">
+                <CardTitle className="text-xl font-bold tracking-[-0.02em]">
+                  Event received
+                </CardTitle>
+                <CardDescription>
+                  Thank you for submitting “{submittedTitle}”.
+                </CardDescription>
+              </div>
+            </div>
+          </CardHeader>
+          <CardContent className="flex flex-col gap-4">
+            <Alert>
+              <CheckCircle2 />
+              <AlertTitle>Pending moderation review</AlertTitle>
+              <AlertDescription>
+                Your event was received and is pending moderation review before
+                it appears publicly on Better Cabanatuan Events. A moderator
+                will check the details, then publish it if it is a good fit for
+                the community directory.
+              </AlertDescription>
+            </Alert>
+          </CardContent>
+          <CardFooter className="flex flex-col gap-3 sm:flex-row">
+            <Button asChild className="w-full sm:w-auto">
+              <Link to="/">Back to events</Link>
+            </Button>
+            <Button asChild variant="outline" className="w-full sm:w-auto">
+              <Link to="/events/submit">Submit another event</Link>
+            </Button>
+          </CardFooter>
+        </Card>
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-6">
@@ -120,7 +176,7 @@ export default function SubmitEventPage() {
               </CardTitle>
               <CardDescription>
                 Post a barangay, SK, parish, or city-wide schedule in Cabanatuan
-                City.
+                City. Submissions are reviewed before they appear publicly.
               </CardDescription>
             </div>
           </div>
@@ -131,7 +187,7 @@ export default function SubmitEventPage() {
             {createMutation.isError && (
               <Alert variant="destructive">
                 <AlertCircle />
-                <AlertTitle>Could not publish event</AlertTitle>
+                <AlertTitle>Could not submit event</AlertTitle>
                 <AlertDescription>
                   {createMutation.error instanceof Error
                     ? createMutation.error.message
@@ -325,13 +381,22 @@ export default function SubmitEventPage() {
                   </Field>
                 )}
               />
+
+              {turnstileSiteKey ? (
+                <TurnstileWidget onToken={handleTurnstileToken} />
+              ) : (
+                <p className="text-xs text-muted-foreground">
+                  Anti-spam verification is skipped in local development until
+                  Turnstile keys are configured.
+                </p>
+              )}
             </FieldGroup>
           </CardContent>
 
           <CardFooter className="pt-6">
             <Button type="submit" size="lg" disabled={busy} className="w-full">
               {busy && <Spinner data-icon="inline-start" />}
-              {busy ? "Publishing event..." : "Publish event"}
+              {busy ? "Submitting event..." : "Submit for review"}
             </Button>
           </CardFooter>
         </form>

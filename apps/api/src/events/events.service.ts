@@ -78,8 +78,8 @@ export class EventsService {
   }
 
   async findBySlug(slug: string) {
-    const event = await this.prisma.event.findUnique({
-      where: { slug },
+    const event = await this.prisma.event.findFirst({
+      where: { slug, status: "PUBLISHED" },
       include: { barangay: true },
     });
 
@@ -122,7 +122,7 @@ export class EventsService {
         sourceUrl: dto.sourceUrl?.trim() || null,
         mapsQuery: dto.mapsQuery?.trim() || `${dto.venue.trim()}, Cabanatuan City`,
         barangayId,
-        status: "PUBLISHED",
+        status: "PENDING",
       },
       include: { barangay: true },
     });
